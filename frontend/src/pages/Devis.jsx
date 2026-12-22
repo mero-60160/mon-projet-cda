@@ -166,7 +166,7 @@ export default function Devis() {
         { headers: { Authorization: `Bearer ${token}` } }
       );
       console.log(`[DEV] Prévisualisation de l'email : ${resp.data.previewUrl}`);
-      alert("Email envoyé avec succès !");
+      alert(resp.data.message);
       chargerDonnees();
     } catch (err) {
       alert(err.response?.data?.message || "Erreur lors de l'envoi de l'email.");

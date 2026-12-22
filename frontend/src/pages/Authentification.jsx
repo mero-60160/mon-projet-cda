@@ -22,7 +22,11 @@ const ChampTexte = ({ etiquette, type, valeur, modification, Icone, placeholder 
  */
 export default function Authentification({ onLoginSuccess }) {
   const [estInscription, setEstInscription] = useState(false);
-  const [formulaire, setFormulaire] = useState({ email: '', motDePasse: '', nom: '', prenom: '' });
+  const [formulaire, setFormulaire] = useState(
+    import.meta.env.VITE_DEMO
+      ? { email: 'visiteur@demo.example', motDePasse: 'demo-demo', nom: 'Démo', prenom: 'Visiteur' }
+      : { email: '', motDePasse: '', nom: '', prenom: '' }
+  );
   const [erreur, setErreur] = useState('');
 
   // Fonction utilitaire pour mettre à jour une seule case du formulaire sans effacer les autres
