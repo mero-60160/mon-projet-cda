@@ -31,7 +31,9 @@ jobs:
     name: Déploiement Continu (CD)
     needs: verifier-code
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main'
+    # Serveur OVH arrêté : l'envoi ne se lance que si la variable DEPLOIEMENT_OVH vaut « true »
+    # (GitHub > Settings > Secrets and variables > Actions > Variables)
+    if: github.ref == 'refs/heads/main' && vars.DEPLOIEMENT_OVH == 'true'
     
     steps:
       - name: Déploiement automatique sur le VPS OVH
