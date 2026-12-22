@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Authentification from './pages/Authentification';
 import Layout from './composants/Layout';
 import Dashboard from './pages/Dashboard';
@@ -7,6 +7,9 @@ import Clients from './pages/Clients';
 import Devis from './pages/Devis';
 import Factures from './pages/Factures';
 import './App.css';
+
+// La démo est un site statique dans un sous-dossier : la page est notée après un # pour survivre à un rechargement
+const Routeur = import.meta.env.VITE_DEMO ? HashRouter : BrowserRouter;
 
 function App() {
   const [estConnecte, setEstConnecte] = useState(!!localStorage.getItem('crm_token'));
@@ -24,7 +27,7 @@ function App() {
 
   // Application une fois connectée avec Système de Routage
   return (
-    <BrowserRouter>
+    <Routeur>
       <Routes>
         <Route path="/" element={<Layout onLogout={gererDeconnexion} />}>
           <Route index element={<Dashboard />} />
@@ -34,7 +37,7 @@ function App() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Route>
       </Routes>
-    </BrowserRouter>
+    </Routeur>
   );
 }
 

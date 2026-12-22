@@ -138,7 +138,7 @@ a { text-decoration: none; color: inherit; }
 }
 
 /* === TABLEAUX PREMIUM === */
-.table-conteneur { background: white; border-radius: 12px; box-shadow: var(--ombre-douce); overflow: hidden; border: 1px solid var(--bordure); }
+.table-conteneur { background: white; border-radius: 12px; box-shadow: var(--ombre-douce); overflow-x: auto; border: 1px solid var(--bordure); }
 table { width: 100%; border-collapse: collapse; text-align: left; white-space: nowrap; }
 th { padding: 1rem 1.5rem; background-color: #F8FAFC; color: var(--texte-secondaire); font-weight: 600; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--bordure); }
 td { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--bordure); color: var(--texte-principal); vertical-align: middle; }
@@ -164,6 +164,10 @@ tr:hover { background-color: #F8FAFC; }
 @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
 /* === RESPONSIVE TABLETTE / PETIT PORTABLE === */
+@media (max-width: 1400px) {
+  th, td { padding-left: 1rem; padding-right: 1rem; }
+}
+
 @media (max-width: 1100px) {
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
 }
@@ -212,8 +216,13 @@ tr:hover { background-color: #F8FAFC; }
   .actions-page { width: 100%; flex-direction: column; }
   .actions-page > * { width: 100%; }
   
-  .table-conteneur { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   
   /* Pour le tableau de bord stat */
   .stats-grid { grid-template-columns: 1fr !important; }
 }
+
+/* === BANDEAU DE LA DÉMO PUBLIQUE === */
+#root:has(.bandeau-demo) { display: flex; flex-direction: column; height: 100dvh; }
+#root:has(.bandeau-demo) > :not(.bandeau-demo) { flex: 1; min-height: 0; height: auto; }
+.bandeau-demo { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.25rem 1rem; padding: 0.5rem 1rem; background: #0F172A; color: white; font-size: 0.85rem; text-align: center; }
+.bandeau-demo button { background: none; border: none; color: #93C5FD; font: inherit; cursor: pointer; text-decoration: underline; padding: 0.25rem; }
